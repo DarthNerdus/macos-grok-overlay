@@ -1,19 +1,14 @@
 # Python libraries.
 import getpass
 import os
-import subprocess
 import sys
-import time
 from pathlib import Path
 
 # Apple libraries.
 import plistlib
-from Foundation import NSDictionary
-from ApplicationServices import AXIsProcessTrustedWithOptions, kAXTrustedCheckOptionPrompt
 
 # Local libraries
 from .constants import APP_TITLE
-from .health_checks import reset_crash_counter
 
 
 # Get the executable path.
@@ -73,47 +68,4 @@ def uninstall_startup():
     else:
         print("Launch Agent not found. Nothing to uninstall.")
         return False
-
-# Check if the current process has Accessibility permissions.
-def check_permissions(ask=True):
-    print("\nChecking permission to utilize macOS Accessibility features to listen for the Option+Space keyboard sequence. If permission is not currently granted, a request will be made through the dialogue for the current executor (e.g., Terminal, python3, ...).\n", flush=True)
-    options = NSDictionary.dictionaryWithObject_forKey_(
-        True,
-        kAXTrustedCheckOptionPrompt
-    )
-    is_trusted = AXIsProcessTrustedWithOptions(options if ask else None)
-    return is_trusted
-
-# Spawn a child process to check the latest permission status.
-def get_updated_permission_status():
-    result = subprocess.run(
-        get_executable() + ["--check-permissions"],
-        capture_output=True,
-        text=True
-    )
-    return result.returncode == 0
-
-# Wait for permissions to be granted, checking periodically.
-def wait_for_permissions(max_wait_sec=60, wait_interval_sec=5):
-    elapsed = 0
-    while elapsed < max_wait_sec:
-        if get_updated_permission_status():
-            return True
-        time.sleep(wait_interval_sec)
-        elapsed += wait_interval_sec
-        reset_crash_counter()
-    return False
-
-# Ensure Accessibility permissions are granted, relaunching if necessary.
-def ensure_accessibility_permissions():
-    # Prompt the user (this also triggers the macOS permission dialog)
-    if check_permissions():  # Initial call to prompt
-        return
-    # Wait for permissions to be granted
-    if wait_for_permissions():
-        print("Permissions granted, exiting application (to be restarted automatically)...")
-        return
-    else:
-        print("Permissions not granted within the time limit. Uninstalling application, since this installation must have failed.")
-        uninstall_startup()
 

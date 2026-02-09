@@ -42,9 +42,7 @@ if __name__ == "__main__":
             author_email = email,
             name=package,
             packages=[package],
-            package_data={
-                package: [f"logo/logo_white.png", f"logo/logo_black.png"],
-            },
+            package_data={},
             entry_points={
                 "console_scripts": [
                     f"macos-{source_page}-overlay = macos_{source_page}_overlay:main",
@@ -71,16 +69,12 @@ if __name__ == "__main__":
                 'py2app': {
                     'iconfile': f'{package}/logo/icon.icns',  # Path to your app icon
                     'plist': {
-                        'CFBundleName': package_name,
-                        'CFBundleIdentifier': f'com.github-{git_username}.macos{source_page}overlay',  # Unique identifier
-                        'LSUIElement': True,  # Hide from Dock and Cmd+Tab
+                        'CFBundleName': "Grok",
+                        'CFBundleIdentifier': f'com.github-{git_username}.macos{source_page}overlay'
                     },
                     'includes': ['pyobjc'],  # Ensure required dependencies are bundled
                     'packages': [package],
-                    'resources': [
-                        f"{package}/logo/logo_white.png",
-                        f"{package}/logo/logo_black.png"
-                    ],
+                    'resources': [],
                 }
             },
             setup_requires=['py2app'],

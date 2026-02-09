@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-A simple macOS overlay application for pinning <code>grok.com</code> to a dedicated window and key command <code>option+space</code>.
+A simple macOS application for pinning <code>grok.com</code> to a dedicated window.
 </p>
 
 ![Launcher Sample](images/macos-grok-overlay.jpeg)
@@ -27,34 +27,14 @@ python3 -m pip install macos-grok-overlay
 macos-grok-overlay --install-startup
 ```
 
-  You will get a request like this to enable Accessibility the first time this launches.
-
-![Accessibility Request](images/macos-grok-overlay-accessibility.png)
-
-  The Accessibility access is required for the background task to listen for the `Option+Space` keyboard command. But please don't just take my word for it, look at the [listener code yourself](macos_grok_overlay/listener.py) and see. ;)
-
-  Within a few seconds of approving Accessibility access, you should see a little icon like this appear along the top of your screen.
-
-![Menu Sample](images/macos-grok-overlay-menu.png)
-
-  And you're done! Now this should launch automatically and constantly run in the background. If you ever decide you do not want it, see the uninstall instructions below.
+  And you're done! If you ever decide you do not want it, see the uninstall instructions below.
 
 
 ## Usage
 
-  Once the application is launched, it should immediately open a window dedicated to `grok.com`. You'll need to log in there, but you should only need to do that once. After installing, pressing `Option + Space` while the window is open will hide it, and pressing it again at any point will reveal it and pin it as the top-most window overlay on top of other applications. This enables quick and easy access to Grok on macOS.
+  Once the application is launched, it opens a window dedicated to `grok.com`. You'll need to log in there, but you should only need to do that once. The window can be moved, resized, and closed from the title bar. It appears in the Dock like a normal Mac app.
 
-<video controls loop autoplay>
-  <source src="https://github.com/tchlux/macos-grok-overlay/raw/main/images/macos-grok-overlay.mp4" type="video/mp4">
-</video>
-
-  There is a dropdown menu with basic options that shows when you click the menubar icon. Personally I find that using `Option + Space` to summon and dismiss the dialogue as needed is the most convenient.
-
-<video controls loop autoplay>
-  <source src="https://github.com/tchlux/macos-grok-overlay/raw/main/images/macos-grok-overlay-menu.mp4" type="video/mp4">
-</video>
-
-  If you decide you want to uninstall the application, you can do that by clicking the option in the menubar dropdown, or from the command line with:
+  If you decide you want to uninstall the application (and stop it from running at login), run from the command line:
 
 ```bash
 macos-grok-overlay --uninstall-startup
@@ -63,7 +43,7 @@ macos-grok-overlay --uninstall-startup
 
 ## How it works
 
-  This is a very thin `pyobjc` application written to contain a web view of the current production Grok website. Most of the logic contained in this small application is for stylistic purposes, making the overlay shaped correctly, resizeable, draggable, and able to be summoned anywhere easily with a single (modifiable) keyboard command. There's also a few steps needed to listen specifically for the `Option + Space` keyboard command, which requires Accessibility access to macOS.
+  This is a thin `pyobjc` application that contains a web view of the current production Grok website. The window is styled with rounded corners, a drag area, and is resizeable and draggable like a normal macOS window.
 
 
 ## Final thoughts
